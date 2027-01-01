@@ -1,7 +1,7 @@
 {
   "name": "Our Goals" ,
   "short_name": "Goals",
-  "start_url": "./",
+  "start_url": "https://nick-arch-dev.github.io/Goals_Tracker/",
   "display": "fullscreen",
   "background_color": "#0f172a",
   "theme_color": "#0f172a",
