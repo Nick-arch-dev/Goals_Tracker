@@ -407,6 +407,7 @@ function editTask(person, id, day) {
   editing = { person, id };
   clearInterval(timer);
   $('taskName').value = g.name;
+  $('taskTime').value =g.time || '';
   $('taskPoints').value = g.points || 10;
   $('dayPick').querySelectorAll('input').forEach(b => b.checked = onDay(g, b.value));
   $('task').returnValue = '';
@@ -418,10 +419,11 @@ $('task').onclose = () => {
   if ($('task').returnValue === 'save' && name) {
     const days = [...$('dayPick').querySelectorAll('input:checked')].map(b => b.value).join('');
     const points = Math.min(1000, Math.max(1, Math.round(Number($('taskPoints').value)) || 10));
+    const time = $('taskTime').value;
     const { person, id } = editing;
     if (!days) alert('Pick at least one day.');
-    else if (id) update(ref(db, `goals/${person}/${id}`), { name, points, days });
-    else push(ref(db, `goals/${person}`), { name, points, days, doneOn: '' });
+    else if (id) update(ref(db, `goals/${person}/${id}`), { name, points, days, time });
+else push(ref(db, `goals/${person}`), { name, points, days, time, doneOn: '' });
   }
   show(page);
 };
@@ -434,7 +436,7 @@ function week() {
     column.append(el('h2', day));
     NAMES.forEach((person, i) => {
       Object.entries(goals[i] || {}).filter(([, g]) => onDay(g, n + 1)).forEach(([id, g]) => {
-        const chip = el('button', g.name);
+        const chip = el('button', g.time ? `${g.time} – ${g.name}` : g.name);
         chip.className = 'chip p' + i;
         chip.onclick = () => editTask(i, id);
         column.append(chip);
@@ -477,7 +479,7 @@ function draw() {
       del.onclick = e => { e.preventDefault(); if (confirm('Remove this task from every day?')) remove(ref(db, `goals/${i}/${id}`)); };
       const edit = el('button', '✎');
       edit.onclick = e => { e.preventDefault(); editTask(i, id); };
-      row.append(box, el('span', g.name), el('small', `${g.points || 10} pts`), edit, del);
+      row.append(box, el('span', g.time ? `${g.time} – ${g.name}` : g.name), el('small', `${g.points || 10} pts`), edit, del);
       column.append(row);
     });
     const add = el('button', 'Add goal');
