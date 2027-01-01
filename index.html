@@ -213,9 +213,19 @@
 <dialog id="task">
   <form method="dialog" class="show">
     <label>Task <input id="taskName" maxlength="150" required></label>
-    <label>Points <input id="taskPoints" type="number" min="1" max="1000" required></label>
+
+    <label>Time (optional)
+      <input id="taskTime" type="time">
+    </label>
+
+    <label>Points
+      <input id="taskPoints" type="number" min="1" max="1000" required>
+    </label>
+
     <div id="dayPick"></div>
-    <button value="save">Save</button> <button value="cancel" formnovalidate>Cancel</button>
+
+    <button value="save">Save</button>
+    <button value="cancel" formnovalidate>Cancel</button>
   </form>
 </dialog>
 
